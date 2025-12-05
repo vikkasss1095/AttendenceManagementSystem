@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+  margin:0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0d0d0d;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+body::before {
+  content:'';
+  position:absolute;
+  width: 150%;
+  height:150%;
+  background: radial-gradient(circle at 30% 30%, #ff00c8, transparent 30%), 
+              radial-gradient(circle at 70% 70%, #00fff0, transparent 30%);
+  animation: move 15s linear infinite;
+}
+
+@keyframes move {
+  0% { transform: translate(0,0);}
+  50% { transform: translate(-50px,50px);}
+  100% { transform: translate(0,0);}
+}
+
+.login-container {
+  position: relative;
+  width: 360px;
+  padding: 50px 40px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 20px;
+  border: 2px solid;
+  border-image: linear-gradient(135deg,#ff00c8,#00fff0) 1;
+  box-shadow: 0 0 30px #ff00c8, 0 0 30px #00fff0;
+  text-align: center;
+  z-index:1;
+}
+
+.login-container h2 {
+  color:#fff;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+  border-image: linear-gradient(135deg,#ff00c8,#00fff0) 1;
+  border-style: solid;
+}
+
+.input-group input:focus {
+  border-image: linear-gradient(135deg,#00fff0,#ff00c8) 1;
+  box-shadow: 0 0 10px #ff00c8, 0 0 10px #00fff0;
+}
+
+.input-group label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.6);
+  font-size: 16px;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -10px;
+  left: 12px;
+  font-size: 12px;
+  color: #00fff0;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#ff00c8,#00fff0);
+  color: #000;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(135deg,#00fff0,#ff00c8);
+  box-shadow: 0 0 15px #ff00c8,0 0 15px #00fff0;
+}
